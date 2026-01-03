@@ -1,0 +1,66 @@
+<?xml version ="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_tp_checklist" model="ir.actions.act_window">
+        <field name="name">Mes Checklists</field>
+        <field name="res_model">tp.checklist</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_tp_checklist_root" name="Checklists TP" sequence="10"/>
+
+    <menuitem id="menu_tp_checklists"
+              name="Gestion des Checklists"
+              parent="menu_tp_checklist_root"
+              action="action_tp_checklist"
+              sequence="10"/>
+
+    <record id="view_tp_checklist_tree" model="ir.ui.view">
+        <field name="name">tp.checklist.tree</field>
+        <field name="model">tp.checklist</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="responsable_id"/>
+                <field name="progression" widget="progressbar"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_tp_checklist_form" model="ir.ui.view">
+        <field name="name">tp.checklist.form</field>
+        <field name="model">tp.checklist</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="responsable_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="progression" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Éléments à vérifier">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="is_done"/>
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
