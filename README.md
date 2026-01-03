@@ -43,3 +43,19 @@ Algorithme de calcul de pourcentage dynamique.
 Form View : Utilisation de notebook (onglets) et de group.
 
 Tree View : Vue liste avec widgets (progressbar, boolean_toggle).
+
+
+## 📂 Structure du Module
+
+```
+tp_gestion_checklists/
+├── models/
+│   ├── __init__.py
+│   └── checklist.py       # Logique métier (Parent & Enfant)
+├── security/
+│   └── ir.model.access.csv # Droits d'accès (ACL)
+├── views/
+│   └── checklist_views.xml # Définition des Menus, Actions, Formulaire et Liste
+├── __init__.py
+└── __manifest__.py        # Déclaration du module
+```
